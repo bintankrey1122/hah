@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Girlfriend Day ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+    background:#050505;
+    overflow:hidden;
+    height:100vh;
+
+}
+
+/* ================= LOGIN ================= */
+
+#login{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at center,
+    #220000 0%,
+    #0a0000 40%,
+    #000 100%);
+
+}
+
+.login-box{
+
+    width:380px;
+
+    padding:35px;
+
+    background:rgba(20,20,20,.95);
+
+    border:2px solid #ff1a1a;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 0 20px red,
+        0 0 60px rgba(255,0,0,.3);
+
+    text-align:center;
+
+}
+
+.login-box h1{
+
+    color:white;
+
+    margin-bottom:25px;
+
+    text-shadow:0 0 15px red;
+
+}
+
+.login-box input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin:10px 0;
+
+    background:#111;
+
+    color:white;
+
+    border:1px solid #ff3333;
+
+    border-radius:10px;
+
+    outline:none;
+
+}
+
+.login-box button{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:15px;
+
+    background:#ff0000;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.login-box button:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 20px red;
+
+}
+
+/* ================= HALAMAN ================= */
+
+#main{
+
+    display:none;
+
+    width:100%;
+    height:100vh;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* Judul */
+
+.title{
+
+    position:absolute;
+
+    width:100%;
+
+    top:15px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:62px;
+
+    font-weight:bold;
+
+    text-shadow:
+        0 0 10px red,
+        0 0 30px red,
+        0 0 60px red;
+
+    opacity:0;
+
+}
+
+/* Tempat LOVE */
+
+#heartContainer{
+
+    position:fixed;
+
+    left:50%;
+
+    top:53%;
+
+    transform:translate(-50%,-50%);
+
+    width:900px;
+
+    height:900px;
+
+}
+
+/* Tulisan LIA */
+
+.word{
+
+    position:absolute;
+
+    color:#ff4444;
+
+    font-weight:bold;
+
+    font-size:20px;
+
+    opacity:0;
+
+    text-shadow:
+        0 0 8px red,
+        0 0 18px red,
+        0 0 40px red;
+
+}
+
+/* Pesan */
+
+.message{
+
+    position:absolute;
+
+    bottom:50px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:34px;
+
+    text-shadow:0 0 20px red;
+
+    opacity:0;
+
+}
+
+#centerText{
+
+    position:fixed;
+
+    left:50%;
+    top:53%;
+
+    transform:translate(-50%,-50%);
+
+    color:white;
+
+    font-size:60px;
+
+    font-weight:bold;
+
+    white-space:nowrap;
+
+    opacity:0;
+
+    z-index:9999;
+
+    text-shadow:
+        0 0 10px red,
+        0 0 25px red,
+        0 0 50px red;
+
+}
+
+/* Love Background */
+
+.love{
+
+    position:absolute;
+
+    color:#ff0000;
+
+    pointer-events:none;
+
+    opacity:.8;
+
+}
+
+/* Animasi */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes beat{
+
+    0%,100%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,-50%) scale(1.05);
+
+    }
+
+}
+
+@keyframes fall{
+
+    from{
+
+        transform:translateY(-100px);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(110vh);
+
+        opacity:0;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+    <div class="login-box">
+
+        <h1>❤️ Login ❤️</h1>
+
+        <input
+        id="name"
+        type="text"
+        placeholder="Masukkan Nama">
+
+        <input
+        type="password"
+        placeholder="Password">
+
+        <button onclick="login()">
+
+            Masuk ❤️
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HALAMAN -->
+
+<div id="main">
+
+    <div class="title">
+
+        Happy Girlfriend Day ❤️
+
+    </div>
+
+    <div id="heartContainer"></div>
+
+    <div id="centerText">
+    EL GATAL ❤️
+</div>
+
+    <div class="message">
+
+        I Love You, LIA ❤️
+
+    </div>
+
+</div>
+
+<script>
+    /* ===============================
+   LOGIN
+================================= */
+
+const centerText = document.getElementById("centerText");
+const loginPage = document.getElementById("login");
+const mainPage = document.getElementById("main");
+const title = document.querySelector(".title");
+const message = document.querySelector(".message");
+const heart = document.getElementById("heartContainer");
+
+function login(){
+
+    const nama = document.getElementById("name").value.trim();
+
+    if(nama===""){
+        alert("Masukkan nama terlebih dahulu ❤️");
+        return;
+    }
+
+    loginPage.style.display="none";
+    mainPage.style.display="block";
+
+    title.style.animation="fadeIn 2s forwards";
+
+    setTimeout(drawHeartAnimation,1800);
+
+}
+
+/* ===============================
+   MEMBUAT LOVE DARI TULISAN LIA
+================================= */
+
+let points=[];
+
+for(let t=0;t<=Math.PI*2;t+=0.05){
+
+    let x =
+    16*Math.pow(Math.sin(t),3);
+
+    let y =
+    13*Math.cos(t)
+    -5*Math.cos(2*t)
+    -2*Math.cos(3*t)
+    -Math.cos(4*t);
+
+    points.push({
+
+        x:x,
+        y:y
+
+    });
+
+}
+
+let index=0;
+
+function drawHeartAnimation(){
+
+    const timer=setInterval(()=>{
+
+        if(index>=points.length){
+
+            clearInterval(timer);
+
+            heart.style.animation="beat 1.4s infinite";
+
+centerText.style.transition="1s";
+centerText.style.opacity="1";
+
+message.style.animation="fadeIn 2s forwards";
+
+            return;
+
+        }
+
+        const p=points[index];
+
+        const span=document.createElement("span");
+
+        span.className="word";
+
+        span.innerHTML="LIA";
+
+        const scale=24;
+
+const centerX = 450;
+const centerY = 450;
+
+span.style.left = (p.x * scale + centerX) + "px";
+span.style.top  = (-p.y * scale + centerY) + "px";
+
+        span.style.opacity="0";
+
+        heart.appendChild(span);
+
+        requestAnimationFrame(()=>{
+
+            span.style.transition="0.4s";
+
+            span.style.opacity="1";
+
+        });
+
+        index++;
+
+    },20);
+
+}
+
+/* ===============================
+   LOVE BERTERBANGAN
+================================= */
+
+function createLove(){
+
+    const love=document.createElement("div");
+
+    love.className="love";
+
+    love.innerHTML="❤";
+
+    love.style.left=Math.random()*100+"vw";
+
+    love.style.top="-40px";
+
+    love.style.fontSize=
+    (15+Math.random()*25)+"px";
+
+    love.style.animation=
+    "fall "+(5+Math.random()*4)+"s linear forwards";
+
+    document.body.appendChild(love);
+
+    setTimeout(()=>{
+
+        love.remove();
+
+    },9000);
+
+}
+
+setInterval(createLove,1000);
+/* ===============================
+   GLOW BERKEDIP
+================================= */
+
+setInterval(()=>{
+
+    const words=document.querySelectorAll(".word");
+
+    words.forEach(word=>{
+
+        const glow=10+Math.random()*30;
+
+        word.style.textShadow=
+        `
+        0 0 ${glow}px red,
+        0 0 ${glow*2}px red,
+        0 0 ${glow*3}px #ff3333
+        `;
+
+    });
+
+},500);
+
+/* ===============================
+   LOVE SAAT DIKLIK
+================================= */
+
+document.addEventListener("click",(e)=>{
+
+    for(let i=0;i<8;i++){
+
+        const love=document.createElement("div");
+
+        love.className="love";
+
+        love.innerHTML="❤️";
+
+        love.style.left=e.clientX+"px";
+
+        love.style.top=e.clientY+"px";
+
+        love.style.fontSize=
+        (18+Math.random()*18)+"px";
+
+        love.style.animation=
+        "fall 2s linear forwards";
+
+        document.body.appendChild(love);
+
+        setTimeout(()=>{
+
+            love.remove();
+
+        },2000);
+
+    }
+
+});
+
+/* ===============================
+   PESAN BERGANTI
+================================= */
+
+const textList=[
+
+"I Love You LIA ❤️",
+
+"You Are My Happiness ❤️",
+
+"Forever With You ❤️",
+
+"Happy Girlfriend Day ❤️",
+
+"My Heart Is Yours ❤️"
+
+];
+
+let current=0;
+
+setInterval(()=>{
+
+    message.style.opacity="0";
+
+    setTimeout(()=>{
+
+        current++;
+
+        if(current>=textList.length){
+
+            current=0;
+
+        }
+
+        message.innerHTML=textList[current];
+
+        message.style.opacity="1";
+
+    },500);
+
+},4000);
+
+/* ===============================
+   KEDIP JUDUL
+================================= */
+
+setInterval(()=>{
+
+    title.style.textShadow=
+    `
+    0 0 15px red,
+    0 0 35px red,
+    0 0 ${50+Math.random()*50}px red
+    `;
+
+},600);
+
+</script>
+
+</body>
+</html>
